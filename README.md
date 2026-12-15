@@ -25,7 +25,9 @@
 2. В манифест игры — активити диплинка `ru.rustore.defold.pay.RuStoreIntentFilterActivity`, переопределение
    `PayActivity` и три `meta-data`. Образец — `extension_rustore_pay/manifests/android/ExtendedAndroidManifest.xml`
    (шаблон манифеста демо RuStore; сам он в сборку не попадает).
-3. В ресурсы игры (`bundle_resources`, `android/res/values/*.xml`) — строки, на которые ссылается манифест:
+3. `[android] minimum_sdk_version` — не ниже 23: столько объявляет RuStore SDK (`ru.rustore.sdk:analytics` 10.5.0),
+   и с 21 по умолчанию сборка падает на слиянии манифестов.
+4. В ресурсы игры (`bundle_resources`, `android/res/values/*.xml`) — строки, на которые ссылается манифест:
 
    ```xml
    <string name="rustore_PayClientSettings_consoleApplicationId" translatable="false">ID приложения в консоли</string>
@@ -56,7 +58,7 @@ rustorepay.purchase(json.encode({ productId = "coins_100" }), RuStorePayEnums.Pr
 ```
 node tools/rustore.js check                   # что нового у RuStore
 node tools/rustore.js update pay              # папка с GitFlic поверх наших отличий
-node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS и Android
+node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS, Android, iOS, HTML5
 ```
 
 Откуда снята папка — `gitflic.json`. Отличия от GitFlic скрипт переносит трёхсторонним слиянием, конфликт —

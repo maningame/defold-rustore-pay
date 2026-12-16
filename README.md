@@ -19,7 +19,7 @@
 
    ```ini
    dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-2.zip
-   dependencies#M = https://github.com/maningame/defold-rustore-pay/archive/refs/tags/11.1.0.zip
+   dependencies#M = https://github.com/maningame/defold-rustore-pay/archive/refs/tags/11.1.0-1.zip
    ```
 
 2. В манифест игры — активити диплинка `ru.rustore.defold.pay.RuStoreIntentFilterActivity`, переопределение
@@ -49,7 +49,8 @@ rustorepay.purchase(json.encode({ productId = "coins_100" }), RuStorePayEnums.Pr
 
 ## Отличия от GitFlic
 
-Нет: папка `extension_rustore_pay` — как в `master` RuStore.
+- Нет обработчика событий приложения: у RuStore он только писал их в лог при `DEBUG`, а Defold 1.14.2 на такой
+  обработчик пишет `Extension 'RuStorePay' uses deprecated FExtensionOnEvent and ExtensionEvent`.
 
 ## Обновление с GitFlic
 

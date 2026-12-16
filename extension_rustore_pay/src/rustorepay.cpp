@@ -419,35 +419,10 @@ static dmExtension::Result OnUpdateExtension(dmExtension::Params* params)
     return dmExtension::RESULT_OK;
 }
 
-static void OnEventExtension(dmExtension::Params* params, const dmExtension::Event* event)
-{
-    if (DEBUG)
-    {
-        switch(event->m_Event)
-        {
-            case dmExtension::EVENT_ID_ACTIVATEAPP:
-                dmLogInfo("OnEventExtension - EVENT_ID_ACTIVATEAPP");
-                break;
-            case dmExtension::EVENT_ID_DEACTIVATEAPP:
-                dmLogInfo("OnEventExtension - EVENT_ID_DEACTIVATEAPP");
-                break;
-            case dmExtension::EVENT_ID_ICONIFYAPP:
-                dmLogInfo("OnEventExtension - EVENT_ID_ICONIFYAPP");
-                break;
-            case dmExtension::EVENT_ID_DEICONIFYAPP:
-                dmLogInfo("OnEventExtension - EVENT_ID_DEICONIFYAPP");
-                break;
-            default:
-                dmLogWarning("OnEventExtension - Unknown event id");
-                break;
-        }
-    }
-}
-
 // Defold SDK uses a macro for setting up extension entry points:
 //
 // DM_DECLARE_EXTENSION(symbol, name, app_init, app_final, init, update, on_event, final)
 
 // Extension is the C++ symbol that holds all relevant extension data.
 // It must match the name field in the `ext.manifest`
-DM_DECLARE_EXTENSION(EXTENSION_NAME, LIB_NAME, AppInitializeExtension, AppFinalizeExtension, InitializeExtension, OnUpdateExtension, OnEventExtension, FinalizeExtension)
+DM_DECLARE_EXTENSION(EXTENSION_NAME, LIB_NAME, AppInitializeExtension, AppFinalizeExtension, InitializeExtension, OnUpdateExtension, nullptr, FinalizeExtension)
